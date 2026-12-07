@@ -1279,9 +1279,11 @@ class SqlExecutionRepository:
             .subquery()
         )
         with self.engine.connect() as connection:
-            return connection.execute(
-                select(func.count()).select_from(duplicate_groups)
-            ).scalar_one()
+            return int(
+                connection.execute(
+                    select(func.count()).select_from(duplicate_groups)
+                ).scalar_one()
+            )
 
     def stale_commit_count(self, revision_id: UUID) -> int:
         with self.engine.connect() as connection:
